@@ -18,25 +18,20 @@ flowchart TB
     subgraph Traditional["Traditional Workflow-Based MAS"]
         direction TB
         T1[Task] --> P1[Planner]
-        P1 -->|"Predefined<br/>Routes"| C1[Coordinator]
+        P1 -->|"Predefined Routes"| C1[Coordinator]
         C1 -->|"State: pending"| W1[Worker 1]
         C1 -->|"State: pending"| W2[Worker 2]
         W1 -->|"success/fail"| C1
         W2 -->|"success/fail"| C1
         C1 -->|"If fail"| P1
-
-        style P1 fill:#ff9999
-        style C1 fill:#ff9999
     end
 
     subgraph Modern["Information-Flow-Orchestrated MAS"]
         direction TB
-        T2[Task] --> O[Information Flow<br/>Orchestrator]
-        O <-->|"Natural Language<br/>A2A"| A1[Agent 1]
-        O <-->|"Natural Language<br/>A2A"| A2[Agent 2]
-        O <-->|"Natural Language<br/>A2A"| A3[Agent 3]
-
-        style O fill:#99ff99
+        T2[Task] --> O[Information Flow Orchestrator]
+        O <-->|"Natural Language A2A"| A1[Agent 1]
+        O <-->|"Natural Language A2A"| A2[Agent 2]
+        O <-->|"Natural Language A2A"| A3[Agent 3]
     end
 ```
 

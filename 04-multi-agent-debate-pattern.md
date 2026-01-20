@@ -25,11 +25,8 @@ flowchart TB
         S1 --> Combined
         S2 --> Combined
         S3 --> Combined
-        Combined --> Decision2["Collective Decision<br/>π_semi(R, S₁:k)"]
+        Combined --> Decision2["Collective Decision π_semi(R, S₁:k)"]
     end
-
-    style Combined fill:#90EE90
-    style Decision2 fill:#90EE90
 ```
 
 ### The Blackwell Dominance Theorem
@@ -93,17 +90,13 @@ sequenceDiagram
 
     W->>All: "Reggie Jackson had 74 walks"
 
-    rect rgb(255, 230, 230)
-        Note over C: Critique Agent Intervenes
-        C->>W: "Have you compared with<br/>other players' walks?"
-    end
+    Note over C: Critique Agent Intervenes
+    C->>W: "Have you compared with other players' walks?"
 
-    W->>All: "Roy White had 75 walks,<br/>more than Jackson"
+    W->>All: "Roy White had 75 walks, more than Jackson"
 
-    rect rgb(230, 255, 230)
-        Note over C: Critical correction made
-        C->>P: "Roy White has most walks.<br/>Need his at-bats."
-    end
+    Note over C: Critical correction made
+    C->>P: "Roy White has most walks. Need his at-bats."
 
     W->>All: "Roy White: 519 at-bats"
     A->>All: "Final answer: 519"
@@ -118,17 +111,15 @@ sequenceDiagram
     participant P as Planner
     participant C as Critique
 
-    W->>All: "Blocked by reCAPTCHA,<br/>cannot access page"
+    W->>All: "Blocked by reCAPTCHA, cannot access page"
 
-    rect rgb(230, 230, 255)
-        Note over R: Worker Agent Proposes Alternative
-        R->>All: "Suggest: programmatic methods<br/>or APIs to access"
-    end
+    Note over R: Worker Agent Proposes Alternative
+    R->>All: "Suggest: programmatic methods or APIs to access"
 
     P->>R: "Approved. Please proceed."
     C->>R: "Confirm your approach."
 
-    R->>All: "Found via CrossRef API:<br/>accessed 4 November 2018"
+    R->>All: "Found via CrossRef API: accessed 4 November 2018"
 ```
 
 ## Attribution Analysis

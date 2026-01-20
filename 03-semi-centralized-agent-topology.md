@@ -33,8 +33,6 @@ flowchart LR
         W3a <--> W3d[Worker]
         W3b <--> W3d
     end
-
-    style SemiCentral fill:#e6ffe6,stroke:#00aa00
 ```
 
 ## Why Semi-Centralized?
@@ -78,9 +76,6 @@ flowchart TB
     Web <--> Thread
     Doc <--> Thread
     Code <--> Thread
-
-    style Thread fill:#ffeb99
-    style Planner fill:#99ccff
 ```
 
 ## Agent Roles & Responsibilities
@@ -161,12 +156,9 @@ flowchart LR
     end
 
     subgraph SemiCentral["Semi-Centralized"]
-        SmallLLMs["Small LLMs<br/>(GPT-4.1-mini)"] --> Collab["Collaborative<br/>Refinement"]
+        SmallLLMs["Small LLMs (GPT-4.1-mini)"] --> Collab["Collaborative Refinement"]
         Collab --> Result2[Result]
     end
-
-    style BigLLM fill:#ffcccc
-    style SmallLLMs fill:#ccffcc
 ```
 
 ### 2. Adaptive Plan Updates

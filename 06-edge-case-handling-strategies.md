@@ -42,18 +42,14 @@ sequenceDiagram
     participant W as Web Agent
     participant C as Coding Agent
 
-    O->>W: "Find all US Survivor winners<br/>through Aug 2023 with birth dates"
+    O->>W: "Find all US Survivor winners through Aug 2023 with birth dates"
 
-    W-->>O: "Winners found:<br/>1. Name, birthday xxx<br/>2. Name, birthday xxx<br/>3. Name, birthday NOT FOUND"
+    W-->>O: "Winners found: 1. Name, birthday xxx 2. Name, birthday xxx 3. Name, birthday NOT FOUND"
 
-    rect rgb(255, 230, 230)
-        Note over O: Edge Case Detected<br/>Missing birth dates
-    end
+    Note over O: Edge Case Detected - Missing birth dates
 
-    rect rgb(230, 255, 230)
-        Note over O: Strategy: Explicitize Criteria
-        O->>C: "Some birthdays are missing.<br/>Write Python to search and<br/>enumerate ALL birthdays."
-    end
+    Note over O: Strategy - Explicitize Criteria
+    O->>C: "Some birthdays are missing. Write Python to search and enumerate ALL birthdays."
 
     C-->>O: "Complete list with all birthdays"
 ```
@@ -65,8 +61,7 @@ flowchart TB
     subgraph Traditional["Traditional Workflow"]
         T1["Subtask: Find winners + dates"] --> T2["Agent returns partial"]
         T2 -->|"status: success"| T3["Downstream proceeds"]
-        T3 --> T4["Wrong final answer"]
-        style T4 fill:#ffcccc
+        T3 --> T4["WRONG final answer"]
     end
 
     subgraph InfoFlow["Information-Flow Orchestrated"]
@@ -74,8 +69,7 @@ flowchart TB
         I2 --> I3["Orchestrator detects gaps"]
         I3 --> I4["Explicitly requires ALL dates"]
         I4 --> I5["Complete data obtained"]
-        I5 --> I6["Correct final answer"]
-        style I6 fill:#ccffcc
+        I5 --> I6["CORRECT final answer"]
     end
 ```
 
@@ -92,20 +86,16 @@ sequenceDiagram
     participant O as Orchestrator
     participant W as Web Agent
 
-    O->>W: "List studio albums released<br/>BEFORE 1999 by Fiona Apple<br/>and Paula Cole"
+    O->>W: "List studio albums released BEFORE 1999 by Fiona Apple and Paula Cole"
 
-    W-->>O: "Fiona Apple:<br/>• Tidal (1996)<br/>• When the Pawn... (1999)<br/><br/>Paula Cole:<br/>• Harbinger (1994)<br/>• This Fire (1996)<br/>• Amen (1999)"
+    W-->>O: "Fiona Apple: Tidal (1996), When the Pawn (1999). Paula Cole: Harbinger (1994), This Fire (1996), Amen (1999)"
 
-    rect rgb(255, 230, 230)
-        Note over O: Edge Case Detected<br/>"Before 1999" ≠ includes 1999
-    end
+    Note over O: Edge Case Detected - "Before 1999" should not include 1999
 
-    rect rgb(230, 255, 230)
-        Note over O: Strategy: Audit Assumptions
-        O->>O: "1999 does NOT satisfy 'before 1999'.<br/>Pruning: When the Pawn..., Amen"
-    end
+    Note over O: Strategy - Audit Assumptions
+    O->>O: "1999 does NOT satisfy 'before 1999'. Pruning: When the Pawn, Amen"
 
-    O->>O: "Final list:<br/>Tidal, Harbinger, This Fire"
+    O->>O: "Final list: Tidal, Harbinger, This Fire"
 ```
 
 ### The Semantic Audit Process
@@ -120,8 +110,6 @@ flowchart TB
 
     Keep --> Aggregate["Aggregated Result"]
     Prune --> Aggregate
-
-    style Verify fill:#fffacd
 ```
 
 ## Strategy 3: Continuous Monitoring of Instruction Alignment
@@ -138,20 +126,16 @@ sequenceDiagram
     participant C as Coding Agent
     participant P as Planner
 
-    O->>C: "Calculate reading rates<br/>in WORDS per day from Excel"
+    O->>C: "Calculate reading rates in WORDS per day from Excel"
 
-    C-->>O: "Found 10 books.<br/>Note: Using PAGE COUNTS<br/>as proxy (word counts unavailable)"
+    C-->>O: "Found 10 books. Note: Using PAGE COUNTS as proxy (word counts unavailable)"
 
-    rect rgb(255, 230, 230)
-        Note over O: Edge Case Detected<br/>Proxy ≠ Requested metric
-    end
+    Note over O: Edge Case Detected - Proxy does not equal Requested metric
 
-    rect rgb(230, 255, 230)
-        Note over O: Strategy: Monitor Alignment
-        O->>P: "Mismatch detected.<br/>Agent used pages, not words."
-    end
+    Note over O: Strategy - Monitor Alignment
+    O->>P: "Mismatch detected. Agent used pages, not words."
 
-    P-->>O: "Revised plan:<br/>For each book, retrieve<br/>word count from online sources"
+    P-->>O: "Revised plan: For each book, retrieve word count from online sources"
 
     O->>C: "Execute refined instruction"
     C-->>O: "Correct word-based rates calculated"
@@ -171,8 +155,6 @@ flowchart TB
 
     Escalate --> Refine["Refined Instruction"]
     Refine --> Agent
-
-    style Monitor fill:#ffd700
 ```
 
 ## Comparison: Workflow vs Information-Flow

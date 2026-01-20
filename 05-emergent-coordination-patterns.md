@@ -96,10 +96,8 @@ sequenceDiagram
 
     W-->>O: "Could not find a clear result"
 
-    rect rgb(255, 240, 200)
-        Note over O: Instruction Refinement
-        O->>W: "Please perform GitHub advanced<br/>search using: 'is:issue is:closed<br/>repo:numpy/numpy sort:created-asc'"
-    end
+    Note over O: Instruction Refinement
+    O->>W: "Use GitHub advanced search: is:issue is:closed repo:numpy/numpy sort:created-asc"
 
     W-->>O: "Found: Issue #123 from 2006"
 ```
@@ -122,12 +120,10 @@ sequenceDiagram
 
     O->>W: "Find the exact date from the issue page"
 
-    W-->>O: "Could not find the date<br/>or user who added the label"
+    W-->>O: "Could not find the date or user who added the label"
 
-    rect rgb(200, 230, 255)
-        Note over O: Agent Substitution
-        O->>C: "Web agent couldn't retrieve the date.<br/>Please use Python to fetch the<br/>GitHub API timeline."
-    end
+    Note over O: Agent Substitution
+    O->>C: "Web agent couldn't retrieve the date. Use Python to fetch GitHub API timeline."
 
     C-->>O: "Date found: March 15, 2023"
 ```
@@ -162,11 +158,6 @@ flowchart TB
 
     Refine --> Execute
     Sub --> Execute
-
-    style Direct fill:#e6ffe6
-    style Decompose fill:#e6e6ff
-    style Refine fill:#fff0e6
-    style Sub fill:#ffe6e6
 ```
 
 ## Comparison with Traditional Workflow

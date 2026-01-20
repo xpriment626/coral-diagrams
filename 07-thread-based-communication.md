@@ -143,12 +143,9 @@ flowchart LR
         Others["Other Participants"]
     end
 
-    Sender -->|"send_message with<br/>mentions: ['web', 'coding']"| Receiver1
-    Sender -->|"send_message with<br/>mentions: ['web', 'coding']"| Receiver2
-    Sender -.->|"visible but<br/>not notified"| Others
-
-    style Receiver1 fill:#ffffcc
-    style Receiver2 fill:#ffffcc
+    Sender -->|"mentions: web, coding"| Receiver1
+    Sender -->|"mentions: web, coding"| Receiver2
+    Sender -.->|"visible but not notified"| Others
 ```
 
 ## Contextual Compartmentalization
@@ -161,7 +158,6 @@ flowchart TB
         direction LR
         MA["All messages<br/>in one stream"]
         MA --> Confusion["Context mixing<br/>Cross-talk<br/>Lost focus"]
-        style Confusion fill:#ffcccc
     end
 
     subgraph WithThreads["With Threads"]
@@ -173,7 +169,6 @@ flowchart TB
         T1 --> Clarity["Clear context<br/>Focused discussion<br/>Easy reference"]
         T2 --> Clarity
         T3 --> Clarity
-        style Clarity fill:#ccffcc
     end
 ```
 
@@ -195,8 +190,6 @@ flowchart TB
 
     ThreadHistory -->|"Injected into<br/>agent context"| Agent
     Agent --> Informed["Agent has full<br/>conversation history"]
-
-    style Informed fill:#e6ffe6
 ```
 
 ## Thread Communication Patterns
